@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 
 type Species = "monarch" | "swallowtail" | "bat";
@@ -54,7 +54,7 @@ function randomBetween(min: number, max: number) {
   return Math.random() * (max - min) + min;
 }
 
-function buildInsect(id: string): Insect {
+function buildInsect(id: string, delay: number): Insect {
   const species = SPECIES[Math.floor(Math.random() * SPECIES.length)];
   const fromLeft = Math.random() > 0.5;
   const movingRight = fromLeft;
@@ -90,7 +90,7 @@ function buildInsect(id: string): Insect {
       species === "bat"
         ? randomBetween(20, 28)
         : randomBetween(16, 24),
-    delay: randomBetween(-8, 0),
+    delay,
     size:
       species === "bat"
         ? randomBetween(30, 38)
@@ -110,24 +110,33 @@ function buildInsect(id: string): Insect {
 export function AmbientInsects() {
   const [insects, setInsects] = useState<Insect[]>([]);
 
-  const initialInsects = useMemo(() => {
-    return Array.from({ length: 3 }, (_, index) => buildInsect(`initial-${index}`));
-  }, []);
-
+  // Paths are random, so they are built in the browser only, after hydration.
   useEffect(() => {
-    setInsects(initialInsects);
-  }, [initialInsects]);
+    const frame = window.requestAnimationFrame(() => {
+      // A negative delay starts the first insects partway along their paths.
+      setInsects(
+        Array.from({ length: 3 }, (_, index) => buildInsect(`${index}-0`, randomBetween(-8, 0))),
+      );
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <div className="garden-insects pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      {insects.map((insect) => (
+      {insects.map((insect, index) => (
         <div
           key={insect.id}
           className={`garden-insect garden-insect--${insect.species}`}
-          onAnimationIteration={() => {
+          onAnimationIteration={(event) => {
+            // The wing flutter on the image also bubbles up here, about once a second.
+            if (event.target !== event.currentTarget) {
+              return;
+            }
+
             setInsects((current) =>
               current.map((item) =>
-                item.id === insect.id ? buildInsect(`refresh-${Date.now()}-${item.id}`) : item,
+                item.id === insect.id ? buildInsect(`${index}-${Date.now()}`, 0) : item,
               ),
             );
           }}

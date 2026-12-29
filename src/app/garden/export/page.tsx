@@ -1,27 +1,16 @@
-import { GardenDataState } from "@/components/garden/GardenDataState";
 import { GardenShell } from "@/components/garden/GardenShell";
 import { ExportPanel } from "@/components/garden/ExportPanel";
 import { getGardenLibrary } from "@/lib/garden/normalize";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  title: "Garden Export",
+  description: "The garden library as plain text.",
+};
+
 export default async function ExportPage() {
-  let library;
-
-  try {
-    library = await getGardenLibrary();
-  } catch (error) {
-    return (
-      <GardenShell eyebrow="Export" title="Export unavailable">
-        <GardenDataState
-          title="Unable to build export"
-          message={error instanceof Error ? error.message : "Something went wrong loading the garden."}
-        />
-      </GardenShell>
-    );
-  }
-
-  const { plants, sections } = library;
+  const { plants, sections } = await getGardenLibrary();
 
   return (
     <GardenShell

@@ -68,9 +68,9 @@ function drawTargets(ctx: CanvasRenderingContext2D, world: WorldState) {
   });
 }
 
-function drawPills(ctx: CanvasRenderingContext2D, world: WorldState) {
+function drawPills(ctx: CanvasRenderingContext2D, world: WorldState, timestamp: number) {
   world.pills.forEach((pill) => {
-    const blink = 0.58 + Math.sin(timestampNow() / 140 + pill.blinkOffset) * 0.42;
+    const blink = 0.58 + Math.sin(timestamp / 140 + pill.blinkOffset) * 0.42;
     ctx.fillStyle = `rgba(243, 208, 98, ${0.45 + blink * 0.4})`;
     ctx.fillRect(pill.x - 1, pill.y - 1, pill.width + 2, pill.height + 2);
     ctx.fillStyle = "#f3d062";
@@ -87,10 +87,6 @@ function drawPills(ctx: CanvasRenderingContext2D, world: WorldState) {
     ctx.fillRect(pill.x + 4, pill.y + 4, 2, 2);
     ctx.fillRect(pill.x + pill.width - 6, pill.y + pill.height - 6, 2, 2);
   });
-}
-
-function timestampNow() {
-  return typeof performance === "undefined" ? 0 : performance.now();
 }
 
 export function renderWorld(
@@ -111,7 +107,7 @@ export function renderWorld(
   drawStars(ctx, world);
   drawExhaust(ctx, world);
   drawBullets(ctx, world);
-  drawPills(ctx, world);
+  drawPills(ctx, world, timestamp);
   drawTargets(ctx, world);
   drawPlayer(ctx, world);
 }

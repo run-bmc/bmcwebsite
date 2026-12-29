@@ -32,6 +32,11 @@ function isShootKey(code: string) {
 
 export function attachKeyboardListeners(input: InputState) {
   const onKeyDown = (event: KeyboardEvent) => {
+    // Leave browser shortcuts such as Ctrl+A and Alt+Left alone.
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
+
     if (isLeftKey(event.code)) {
       input.left = true;
       event.preventDefault();
@@ -69,10 +74,17 @@ export function attachKeyboardListeners(input: InputState) {
     }
   };
 
+  // Key releases are not reported while the window is unfocused.
+  const releaseAll = () => {
+    Object.assign(input, createInputState());
+  };
+
+  window.addEventListener("blur", releaseAll);
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("keyup", onKeyUp);
 
   return () => {
+    window.removeEventListener("blur", releaseAll);
     window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("keyup", onKeyUp);
   };
