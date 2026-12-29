@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: siteConfig.name,
   description:
-    "Personal site: playable space shooter and a garden plant library backed by Airtable.",
+    "Personal site: playable space shooter and a garden plant library.",
 };
 
 export default function RootLayout({

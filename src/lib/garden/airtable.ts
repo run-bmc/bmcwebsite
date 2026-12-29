@@ -22,7 +22,7 @@ function getAirtableConfig() {
 
   if (!token || !baseId) {
     throw new Error(
-      "Missing Airtable configuration. Set AIRTABLE_TOKEN and AIRTABLE_BASE_ID.",
+      "Garden data is not configured.",
     );
   }
 
@@ -52,7 +52,7 @@ async function fetchAirtableTable(tableName: string) {
 
     if (!response.ok) {
       throw new Error(
-        `Airtable request failed for ${tableName}: ${response.status} ${response.statusText}`,
+        `Garden data request failed for ${tableName}: ${response.status} ${response.statusText}`,
       );
     }
 

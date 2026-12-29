@@ -22,11 +22,11 @@ export default async function GardenHomePage() {
       <GardenShell
         eyebrow="Garden Library"
         title="Garden data is not connected yet."
-        intro="The interface is in place, but the Airtable connection needs environment configuration before records can load."
+        intro="The garden records can't be loaded right now."
       >
         <GardenDataState
-          title="Airtable configuration needed"
-          message={error instanceof Error ? error.message : "Unknown Airtable error."}
+          title="Garden data unavailable"
+          message={error instanceof Error ? error.message : "Something went wrong loading the garden."}
         />
       </GardenShell>
     );
@@ -88,7 +88,7 @@ export default async function GardenHomePage() {
         ) : (
           <GardenDataState
             title="No sections yet"
-            message="The garden home is ready, but Airtable didn't return any Garden Sections records."
+            message="No garden sections yet."
           />
         )}
 

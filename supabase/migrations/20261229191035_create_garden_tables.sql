@@ -1,6 +1,5 @@
--- Garden data moved from the Airtable base "Garden Tracker".
--- airtable_id keeps each source record traceable and makes the import repeatable.
--- Names are not unique: the source has two plants called "Sunflower".
+-- Garden plants and sections.
+-- Names are not unique: two plants are called "Sunflower".
 
 create table public.garden_sections (
   id uuid primary key default gen_random_uuid(),
@@ -24,7 +23,7 @@ create table public.garden_plants (
   created_at timestamptz not null default now()
 );
 
--- A plant can grow in several sections. position keeps Airtable's order.
+-- A plant can grow in several sections. position keeps their order.
 create table public.garden_plant_sections (
   plant_id uuid not null references public.garden_plants (id) on delete cascade,
   section_id uuid not null references public.garden_sections (id) on delete cascade,

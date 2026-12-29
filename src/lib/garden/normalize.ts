@@ -70,7 +70,7 @@ function firstDefinedField(fields: Record<string, unknown>, keys: string[]) {
 }
 
 function normalizeSection(record: AirtableRecord) {
-  // Keep this mapping table-style and explicit so field name tweaks in Airtable
+  // Keep this mapping table-style and explicit so field name tweaks
   // are easy to update without touching the UI layer.
   const name =
     asString(firstDefinedField(record.fields, ["Section Name", "Name", "Title"])) ||

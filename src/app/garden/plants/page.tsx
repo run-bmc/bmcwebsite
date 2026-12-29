@@ -15,7 +15,7 @@ export default async function PlantsIndexPage() {
       <GardenShell eyebrow="All Plants" title="Plant library unavailable">
         <GardenDataState
           title="Unable to load plants"
-          message={error instanceof Error ? error.message : "Unknown Airtable error."}
+          message={error instanceof Error ? error.message : "Something went wrong loading the garden."}
         />
       </GardenShell>
     );
@@ -34,7 +34,7 @@ export default async function PlantsIndexPage() {
       ) : (
         <GardenDataState
           title="No plant records yet"
-          message="Airtable didn't return any Plants records for the library."
+          message="No plants in the library yet."
         />
       )}
     </GardenShell>

@@ -15,7 +15,7 @@ export default async function ExportPage() {
       <GardenShell eyebrow="Export" title="Export unavailable">
         <GardenDataState
           title="Unable to build export"
-          message={error instanceof Error ? error.message : "Unknown Airtable error."}
+          message={error instanceof Error ? error.message : "Something went wrong loading the garden."}
         />
       </GardenShell>
     );

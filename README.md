@@ -1,6 +1,6 @@
 # bmc-website
 
-Personal site for Blake McDowall: a canvas space-shooter on the home page and a **Garden Library** at `/garden` (Airtable-backed plants and sections).
+Personal site for Blake McDowall: a canvas space-shooter on the home page and a **Garden Library** at `/garden` (plants and sections).
 
 Stack: Next.js, React, TypeScript, Tailwind CSS.
 
@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The garden needs Airtable env vars (see below) to load live data; without them you will see the configured error state.
+Open [http://localhost:3000](http://localhost:3000). The garden needs env vars (see below) to load live data; without them you will see the configured error state.
 
 ## Environment (garden)
 
@@ -38,7 +38,7 @@ Update [`src/config/site.ts`](src/config/site.ts).
 **Garden**
 
 - `src/app/garden/*` — library home, plants, sections, export
-- `src/lib/garden/*` — Airtable fetch, types, slugs, normalization
+- `src/lib/garden/*` — data fetch, types, slugs, normalization
 - `src/components/garden/*` — UI shell, cards, filters, export
 
 ## Notes

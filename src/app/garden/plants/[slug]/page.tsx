@@ -22,7 +22,7 @@ export default async function PlantDetailPage({
       <GardenShell eyebrow="Plant Record" title="Plant unavailable">
         <GardenDataState
           title="Unable to load plant"
-          message={error instanceof Error ? error.message : "Unknown Airtable error."}
+          message={error instanceof Error ? error.message : "Something went wrong loading the garden."}
         />
       </GardenShell>
     );
@@ -35,7 +35,7 @@ export default async function PlantDetailPage({
   }
 
   return (
-    <GardenShell eyebrow="Plant Record" title={plant.name} intro={plant.notes || "A text-forward plant detail page sourced directly from Airtable."}>
+    <GardenShell eyebrow="Plant Record" title={plant.name} intro={plant.notes || "No notes yet."}>
       <article className="garden-surface mx-auto max-w-4xl overflow-hidden px-6 py-6 sm:px-8 sm:py-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-4">
