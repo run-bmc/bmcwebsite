@@ -109,7 +109,7 @@ export function PlantCard({
           compact ? "line-clamp-3" : "line-clamp-4"
         }`}
       >
-        {plant.notes || plant.care || "No notes yet in Airtable."}
+        {plant.notes || plant.care || "No notes yet."}
       </p>
       {plant.tags.length > 0 ? (
         <div className="mt-4 flex flex-wrap gap-2">

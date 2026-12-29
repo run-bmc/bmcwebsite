@@ -21,7 +21,7 @@ export default async function SectionDetailPage({
       <GardenShell eyebrow="Garden Section" title="Section unavailable">
         <GardenDataState
           title="Unable to load section"
-          message={error instanceof Error ? error.message : "Unknown Airtable error."}
+          message={error instanceof Error ? error.message : "Something went wrong loading the garden."}
         />
       </GardenShell>
     );
@@ -51,7 +51,7 @@ export default async function SectionDetailPage({
           <SummaryCard
             label="Footprint"
             value={section.sizeSqFt ? `${section.sizeSqFt}` : "n/a"}
-            detail={section.sizeSqFt ? "Square feet recorded in Airtable." : "No size recorded in Airtable yet."}
+            detail={section.sizeSqFt ? "Square feet." : "No size recorded yet."}
           />
         </section>
 
@@ -64,7 +64,7 @@ export default async function SectionDetailPage({
         ) : (
           <GardenDataState
             title="No plants linked yet"
-            message="This section exists, but no plant records were matched to it from the current Airtable data."
+            message="No plants are recorded in this section yet."
           />
         )}
       </div>

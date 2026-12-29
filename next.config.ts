@@ -5,7 +5,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "v5.airtableusercontent.com",
+        hostname: "qsmtdftlimokzpppqlyl.supabase.co",
+        pathname: "/storage/v1/object/public/garden-sprites/**",
       },
     ],
   },
