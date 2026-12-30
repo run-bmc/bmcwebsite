@@ -1,10 +1,12 @@
 import { buildSpriteSheet } from "./sprites";
 import type { Species, Sprite } from "./sprites";
 
-/** Must match .garden-background: cover, center top, on a 6px pixel grid. */
+/** Must match .garden-background: cover, center top, drawn in 6px pixels. */
 const SCENE = { width: 1344, height: 3168, pixel: 6 };
 const LARGEST_PIXEL = { narrow: 5, wide: 8 };
 const NARROW_PAGE = 700;
+/** Critter pixels are drawn a little smaller than the background's. */
+const CRITTER_SCALE = 0.9;
 const FRAME_SECONDS = 1 / 24;
 const FLIGHT_CYCLE = {
   butterfly: ["open", "half", "closed", "half"],
@@ -29,6 +31,8 @@ type Box = { left: number; top: number; right: number; bottom: number };
 
 type Critter = Point & {
   species: Species;
+  /** Flies over the cards instead of behind them. */
+  inFront: boolean;
   vx: number;
   vy: number;
   target: Point;
@@ -43,16 +47,31 @@ type Critter = Point & {
   unseen: number;
 };
 
+/** Phones get the first four. */
+const CAST: Pick<Critter, "species" | "inFront">[] = [
+  { species: "monarch", inFront: true },
+  { species: "bat", inFront: false },
+  { species: "swallowtail", inFront: false },
+  { species: "dragonfly", inFront: true },
+  { species: "monarch", inFront: false },
+  { species: "bat", inFront: true },
+  { species: "swallowtail", inFront: true },
+];
+
 type Firefly = Point & { seed: number };
 
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 const pick = <T,>(items: T[]) => items[Math.floor(Math.random() * items.length)];
 
-/** Starts the critters on a canvas that fills its parent. Returns a cleanup function. */
-export function startCritters(canvas: HTMLCanvasElement): () => void {
+/**
+ * Starts the critters on two canvases that fill their parents, one behind the
+ * cards and one in front. Returns a cleanup function.
+ */
+export function startCritters(canvas: HTMLCanvasElement, frontCanvas: HTMLCanvasElement): () => void {
   const parent = canvas.parentElement;
   const context = canvas.getContext("2d");
-  if (!parent || !context) {
+  const frontContext = frontCanvas.getContext("2d");
+  if (!parent || !context || !frontContext) {
     return () => {};
   }
 
@@ -73,22 +92,27 @@ export function startCritters(canvas: HTMLCanvasElement): () => void {
       return;
     }
 
-    // Line the canvas up with the background, so critters share its pixels.
-    // Tall pages blow the background up, and phones have little room to fly in:
-    // split the background's pixels into smaller ones there.
+    // Critter pixels follow the size of the background's. Tall pages blow the
+    // background up, and phones have little room to fly in, so its pixels are
+    // split into smaller ones there.
     const cover = Math.max(width / SCENE.width, height / SCENE.height);
     const scenePixel = SCENE.pixel * cover;
-    const split = Math.ceil(scenePixel / (width < NARROW_PAGE ? LARGEST_PIXEL.narrow : LARGEST_PIXEL.wide));
-    const nextPixel = scenePixel / split;
+    const split = Math.ceil(
+      scenePixel / (width < NARROW_PAGE ? LARGEST_PIXEL.narrow : LARGEST_PIXEL.wide),
+    );
+    const nextPixel = (scenePixel / split) * CRITTER_SCALE;
     const sceneLeft = (width - SCENE.width * cover) / 2;
-    const hidden = Math.floor(-sceneLeft / nextPixel);
 
-    canvas.width = Math.ceil(width / nextPixel) + 1;
-    canvas.height = Math.ceil(height / nextPixel);
-    canvas.style.width = `${canvas.width * nextPixel}px`;
-    canvas.style.height = `${canvas.height * nextPixel}px`;
-    canvas.style.left = `${sceneLeft + hidden * nextPixel}px`;
-    toCanvas = (x, y) => ({ x: x * split - hidden, y: y * split });
+    for (const layer of [canvas, frontCanvas]) {
+      layer.width = Math.ceil(width / nextPixel);
+      layer.height = Math.ceil(height / nextPixel);
+      layer.style.width = `${layer.width * nextPixel}px`;
+      layer.style.height = `${layer.height * nextPixel}px`;
+    }
+    toCanvas = (x, y) => ({
+      x: (x * scenePixel + sceneLeft) / nextPixel,
+      y: (y * scenePixel) / nextPixel,
+    });
 
     const ratio = pixel / nextPixel;
     pixel = nextPixel;
@@ -233,16 +257,14 @@ export function startCritters(canvas: HTMLCanvasElement): () => void {
   }
 
   function populate(width: number) {
-    const cast: Species[] =
-      width < NARROW_PAGE
-        ? ["monarch", "bat", "swallowtail", "dragonfly"]
-        : ["monarch", "bat", "swallowtail", "dragonfly", "monarch", "bat", "swallowtail"];
+    const cast = width < NARROW_PAGE ? CAST.slice(0, 4) : CAST;
 
-    for (const species of cast) {
+    cast.forEach(({ species, inFront }) => {
       const start = findAirspace(species);
       const critter: Critter = {
         ...start,
         species,
+        inFront,
         vx: 0,
         vy: 0,
         target: start,
@@ -256,7 +278,7 @@ export function startCritters(canvas: HTMLCanvasElement): () => void {
       };
       critters.push(critter);
       chooseTarget(critter);
-    }
+    });
 
     const view = visible();
     fireflies = Array.from({ length: width < NARROW_PAGE ? 9 : 18 }, () => ({
@@ -395,13 +417,16 @@ export function startCritters(canvas: HTMLCanvasElement): () => void {
 
   function draw(seconds = 0) {
     context!.clearRect(0, 0, canvas.width, canvas.height);
+    frontContext!.clearRect(0, 0, canvas.width, canvas.height);
     fireflies.forEach((firefly) => drawFirefly(firefly, seconds));
 
     for (const critter of critters) {
       const { sprite, lift } = currentSprite(critter);
       const { left, top } = boxAround(critter, sprite);
       // Whole pixels only: this is what keeps the sprites crisp.
-      context!.drawImage(sprite[critter.facing], Math.round(left), Math.round(top) - lift);
+      // A still critter in front could sit on top of text, so keep those behind.
+      const layer = critter.inFront && !reducedMotion.matches ? frontContext! : context!;
+      layer.drawImage(sprite[critter.facing], Math.round(left), Math.round(top) - lift);
     }
   }
 

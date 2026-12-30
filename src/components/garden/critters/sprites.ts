@@ -1,6 +1,6 @@
 /**
- * Every critter is drawn by hand on the same pixel grid as the redwood
- * background: one character here is one background pixel. "." is transparent.
+ * Every critter is drawn by hand to sit in the pixel-art redwood background:
+ * one character here is one chunky pixel. "." is transparent.
  *
  * Most sprites are symmetrical, so only the right half is written out. Its first
  * column is the middle of the body and is not repeated when mirrored.
@@ -30,11 +30,11 @@ const SWALLOWTAIL: Palette = {
 
 const BAT: Palette = {
   k: "#1c1226",
-  f: "#7a4e5c",
-  F: "#a8737a",
+  f: "#5f3f5c",
+  F: "#865c7e",
   p: "#eb9ea2",
-  m: "#573a5c",
-  M: "#7d5478",
+  m: "#452c54",
+  M: "#63406e",
   e: "#fff6d8",
 };
 
