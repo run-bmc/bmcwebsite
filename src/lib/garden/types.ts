@@ -1,7 +1,10 @@
-export type Section = {
+export type SectionRef = {
   id: string;
   slug: string;
   name: string;
+};
+
+export type Section = SectionRef & {
   description: string;
   sizeSqFt?: number;
   plantCount: number;
@@ -13,12 +16,10 @@ export type Plant = {
   name: string;
   notes: string;
   care: string;
-  locationName?: string;
-  locationSlug?: string;
   tags: string[];
-  icon?: string;
   iconImageUrl?: string;
-  sectionId?: string;
+  /** Every section the plant grows in, main one first. */
+  sections: SectionRef[];
 };
 
 export type GardenLibrary = {

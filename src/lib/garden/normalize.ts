@@ -1,3 +1,4 @@
+import { cache } from "react";
 import {
   getPlantRows,
   getSectionRows,
@@ -5,53 +6,55 @@ import {
   type PlantRow,
   type SectionRow,
 } from "@/lib/garden/source";
-import { slugify } from "@/lib/garden/slug";
-import type { GardenLibrary, Plant, Section } from "@/lib/garden/types";
+import { uniqueSlugs } from "@/lib/garden/slug";
+import { plantsInSection } from "@/lib/garden/sections";
+import type { GardenLibrary, Plant, SectionRef } from "@/lib/garden/types";
 
-function normalizeSection(row: SectionRow): Section {
+function normalizePlant(
+  row: PlantRow,
+  slug: string,
+  sectionsById: Map<string, SectionRef>,
+): Plant {
   return {
     id: row.id,
-    slug: slugify(row.name),
-    name: row.name,
-    description: row.description?.trim() ?? "",
-    sizeSqFt: row.size_sq_ft ?? undefined,
-    plantCount: 0,
-  };
-}
-
-function normalizePlant(row: PlantRow, sectionsById: Map<string, Section>): Plant {
-  // The pages show one section per plant: the first one listed.
-  const [first] = [...row.garden_plant_sections].sort((a, b) => a.position - b.position);
-  const section = first && sectionsById.get(first.section_id);
-
-  return {
-    id: row.id,
-    slug: slugify(row.name),
+    slug,
     name: row.name,
     notes: row.notes?.trim() ?? "",
     care: row.care?.trim() ?? "",
-    locationName: section?.name,
-    locationSlug: section?.slug,
     tags: row.tags,
     iconImageUrl: row.sprite_path ? spriteUrl(row.sprite_path) : undefined,
-    sectionId: section?.id,
+    sections: [...row.garden_plant_sections]
+      .sort((a, b) => a.position - b.position)
+      .flatMap((link) => sectionsById.get(link.section_id) ?? []),
   };
 }
 
-export async function getGardenLibrary(): Promise<GardenLibrary> {
+function toSectionRef(row: SectionRow, slug: string): SectionRef {
+  return { id: row.id, slug, name: row.name };
+}
+
+// Cached per request, so a page and its metadata share one load.
+export const getGardenLibrary = cache(async (): Promise<GardenLibrary> => {
   const [sectionRows, plantRows] = await Promise.all([getSectionRows(), getPlantRows()]);
 
-  const sections = sectionRows.map(normalizeSection).sort((a, b) => a.name.localeCompare(b.name));
-  const sectionsById = new Map(sections.map((section) => [section.id, section]));
+  const sectionSlugs = uniqueSlugs(sectionRows);
+  const plantSlugs = uniqueSlugs(plantRows);
+  const sectionsById = new Map(
+    sectionRows.map((row, index) => [row.id, toSectionRef(row, sectionSlugs[index])]),
+  );
+
   const plants = plantRows
-    .map((row) => normalizePlant(row, sectionsById))
+    .map((row, index) => normalizePlant(row, plantSlugs[index], sectionsById))
     .sort((a, b) => a.name.localeCompare(b.name));
 
-  return {
-    plants,
-    sections: sections.map((section) => ({
-      ...section,
-      plantCount: plants.filter((plant) => plant.sectionId === section.id).length,
-    })),
-  };
-}
+  const sections = sectionRows
+    .map((row, index) => ({
+      ...toSectionRef(row, sectionSlugs[index]),
+      description: row.description?.trim() ?? "",
+      sizeSqFt: row.size_sq_ft ?? undefined,
+      plantCount: plantsInSection(plants, row.id).length,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  return { plants, sections };
+});

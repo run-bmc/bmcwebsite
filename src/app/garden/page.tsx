@@ -4,6 +4,7 @@ import { GardenShell } from "@/components/garden/GardenShell";
 import { PlantOfTheDay } from "@/components/garden/PlantOfTheDay";
 import { SectionCard, SummaryCard } from "@/components/garden/GardenCards";
 import { getGardenLibrary } from "@/lib/garden/normalize";
+import { plantsInSection } from "@/lib/garden/sections";
 
 export const dynamic = "force-dynamic";
 
@@ -13,33 +14,13 @@ export const metadata = {
 };
 
 export default async function GardenHomePage() {
-  let library;
-
-  try {
-    library = await getGardenLibrary();
-  } catch (error) {
-    return (
-      <GardenShell
-        eyebrow="Garden Library"
-        title="Garden data is not connected yet."
-        intro="The garden records can't be loaded right now."
-      >
-        <GardenDataState
-          title="Garden data unavailable"
-          message={error instanceof Error ? error.message : "Something went wrong loading the garden."}
-        />
-      </GardenShell>
-    );
-  }
-
-  const { plants, sections } = library;
+  const { plants, sections } = await getGardenLibrary();
   const usedPlantIds = new Set<string>();
   const examplePlantBySectionId = new Map(
     sections.map((section) => {
-      const sectionPlants = plants.filter((plant) => plant.sectionId === section.id);
+      const sectionPlants = plantsInSection(plants, section.id);
       const preferred =
         sectionPlants.find((plant) => plant.iconImageUrl && !usedPlantIds.has(plant.id)) ??
-        sectionPlants.find((plant) => plant.icon && !usedPlantIds.has(plant.id)) ??
         sectionPlants.find((plant) => !usedPlantIds.has(plant.id)) ??
         sectionPlants[0];
 
@@ -55,7 +36,7 @@ export default async function GardenHomePage() {
     <GardenShell
       eyebrow="Garden Library"
       title="The Gardens at 400 Florence"
-      intro="An interactive map of my garden, where you can explore each section and see my selection of plants."
+      intro="A guide to my garden, where you can explore each section and see my selection of plants."
     >
       <div className="space-y-8">
         <PlantOfTheDay plants={plants} />

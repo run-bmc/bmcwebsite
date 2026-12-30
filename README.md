@@ -37,6 +37,7 @@ Update [`src/config/site.ts`](src/config/site.ts).
 - `src/app/garden/*` — library home, plants, sections, export
 - `src/lib/garden/*` — data fetch, types, slugs, normalization
 - `src/components/garden/*` — UI shell, cards, filters, export
+- `src/app/garden/error.tsx`, `not-found.tsx` — shown when data fails to load or a page does not exist
 
 ## Notes
 

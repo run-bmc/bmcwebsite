@@ -64,8 +64,8 @@ export function SectionCard({
             </h2>
           </div>
         </div>
-        <div className="garden-pill px-3 py-1.5 text-[11px] font-medium tracking-[0.08em] text-[#f3eee0]">
-          {section.plantCount} plants
+        <div className="garden-pill shrink-0 px-3 py-1.5 text-[11px] font-medium tracking-[0.08em] text-[#f3eee0]">
+          {section.plantCount} {section.plantCount === 1 ? "plant" : "plants"}
         </div>
       </div>
       <p className="mt-4 min-h-16 text-[15px] leading-7 text-[#e0e5dc]">
@@ -97,9 +97,9 @@ export function PlantCard({
         <PlantSprite plant={plant} />
         <div className="min-w-0">
           <h3 className="garden-heading text-[1.45rem] leading-[1.02] text-[#f7f3ec]">{plant.name}</h3>
-          {plant.locationName ? (
+          {plant.sections.length > 0 ? (
             <p className="garden-eyebrow mt-2 text-[11px] text-[#d7e0d4] uppercase">
-              {plant.locationName}
+              {plant.sections.map((section) => section.name).join(", ")}
             </p>
           ) : null}
         </div>
@@ -151,7 +151,7 @@ function PlantSprite({ plant, compact = false }: { plant?: Plant; compact?: bool
         compact ? "text-[26px]" : "text-[30px]"
       }`}
     >
-      {plant?.icon || "✿"}
+      ✿
     </div>
   );
 }

@@ -2,10 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Plant } from "@/lib/garden/types";
 
+// The day turns over at midnight where the garden is, not at midnight UTC.
+const gardenDate = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" });
+
 function getDayIndex(total: number) {
-  const now = new Date();
-  const utcDate = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-  const dayNumber = Math.floor(utcDate / 86_400_000);
+  const dayNumber = Date.parse(gardenDate.format(new Date())) / 86_400_000;
   return dayNumber % total;
 }
 
@@ -38,7 +39,7 @@ export function PlantOfTheDay({ plants }: { plants: Plant[] }) {
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center text-[42px] text-[#f7f3ec]">
-                  {plant.icon || "✿"}
+                  ✿
                 </div>
               )}
             </div>
@@ -46,15 +47,15 @@ export function PlantOfTheDay({ plants }: { plants: Plant[] }) {
               <h2 className="garden-heading text-[2rem] leading-[1.02] text-[#f7f4ee] sm:text-[2.25rem]">
                 {plant.name}
               </h2>
-              {plant.locationName ? (
+              {plant.sections.length > 0 ? (
                 <p className="mt-2 text-sm tracking-[0.08em] text-[#dbe2d7] uppercase">
-                  {plant.locationName}
+                  {plant.sections.map((section) => section.name).join(", ")}
                 </p>
               ) : null}
             </div>
           </div>
-          <p className="mt-5 max-w-xl text-[15px] leading-7 text-[#e0e5dc]">
-            {(plant.notes || plant.care || "A quiet resident of the garden library.").slice(0, 180)}
+          <p className="mt-5 line-clamp-3 max-w-xl text-[15px] leading-7 text-[#e0e5dc]">
+            {plant.notes || plant.care || "A quiet resident of the garden library."}
           </p>
         </div>
         <div className="garden-pill px-4 py-2 text-[11px] font-medium tracking-[0.08em] text-[#f3eee0] transition group-hover:-translate-y-px">

@@ -1,39 +1,38 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GardenShell } from "@/components/garden/GardenShell";
 import { GardenDataState } from "@/components/garden/GardenDataState";
 import { PlantCard, SummaryCard } from "@/components/garden/GardenCards";
 import { getGardenLibrary } from "@/lib/garden/normalize";
+import { plantsInSection } from "@/lib/garden/sections";
 
 export const dynamic = "force-dynamic";
 
-export default async function SectionDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export async function generateMetadata({ params }: PageProps<"/garden/sections/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  let library;
-
-  try {
-    library = await getGardenLibrary();
-  } catch (error) {
-    return (
-      <GardenShell eyebrow="Garden Section" title="Section unavailable">
-        <GardenDataState
-          title="Unable to load section"
-          message={error instanceof Error ? error.message : "Something went wrong loading the garden."}
-        />
-      </GardenShell>
-    );
-  }
-
-  const section = library.sections.find((item) => item.slug === slug);
+  const { sections } = await getGardenLibrary();
+  const section = sections.find((item) => item.slug === slug);
 
   if (!section) {
     notFound();
   }
 
-  const sectionPlants = library.plants.filter((plant) => plant.sectionId === section.id);
+  return {
+    title: section.name,
+    description: `Plants growing in ${section.name}, part of Blake McDowall's garden.`,
+  };
+}
+
+export default async function SectionDetailPage({ params }: PageProps<"/garden/sections/[slug]">) {
+  const { slug } = await params;
+  const { plants, sections } = await getGardenLibrary();
+  const section = sections.find((item) => item.slug === slug);
+
+  if (!section) {
+    notFound();
+  }
+
+  const sectionPlants = plantsInSection(plants, section.id);
 
   return (
     <GardenShell
