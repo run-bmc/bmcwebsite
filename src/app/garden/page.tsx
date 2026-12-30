@@ -76,7 +76,7 @@ export default async function GardenHomePage() {
         <section className="flex justify-start pt-2">
           <Link
             href="/garden/export"
-            className="rounded-full border border-[#8ca78933] bg-[rgba(8,15,12,0.52)] px-4 py-2 text-sm text-[#d6dfcf] transition hover:-translate-y-0.5 hover:border-white/18"
+            className="garden-nav-pill inline-block transition hover:-translate-y-0.5"
           >
             Open export
           </Link>

@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { Jersey_10 } from "next/font/google";
 import type { ReactNode } from "react";
 import { AmbientCritters } from "@/components/garden/AmbientCritters";
 import { BackgroundLayer } from "@/components/garden/BackgroundLayer";
+
+const pixelFont = Jersey_10({ weight: "400", subsets: ["latin"], variable: "--font-jersey-10" });
 
 type GardenShellProps = {
   children: ReactNode;
@@ -12,7 +15,7 @@ type GardenShellProps = {
 
 export function GardenShell({ children, eyebrow, title, intro }: GardenShellProps) {
   return (
-    <main className="garden-page relative min-h-screen overflow-x-hidden bg-[#08100d] text-[#edf2e7]">
+    <main className={`${pixelFont.variable} garden-page relative min-h-screen overflow-x-hidden bg-[#08100d] text-[#edf2e7]`}>
       <AmbientFrame />
       <AmbientCritters />
       <div className="garden-content relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 py-5 sm:px-6 lg:px-8">
@@ -20,13 +23,13 @@ export function GardenShell({ children, eyebrow, title, intro }: GardenShellProp
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/"
-              className="garden-nav-pill px-4 py-2.5 text-[11px] font-medium tracking-[0.18em] text-[#f0e8d6] uppercase transition hover:-translate-y-0.5 hover:text-white"
+              className="garden-nav-pill transition hover:-translate-y-0.5"
             >
               blakemcdowall.com
             </Link>
             <nav
               aria-label="Garden pages"
-              className="flex flex-wrap items-center gap-2 text-[11px] tracking-[0.16em] text-[#d6ddcf] uppercase"
+              className="flex flex-wrap items-center gap-2"
             >
               <GardenNavLink href="/garden">Overview</GardenNavLink>
               <GardenNavLink href="/garden/plants">All Plants</GardenNavLink>
@@ -36,12 +39,12 @@ export function GardenShell({ children, eyebrow, title, intro }: GardenShellProp
           {(eyebrow || title || intro) && (
             <div className="garden-surface mx-auto flex w-full max-w-5xl flex-col gap-4 px-5 py-6 text-center sm:px-8 sm:py-8">
               {eyebrow ? (
-                <p className="garden-eyebrow text-[11px] text-[#dbe5d1] uppercase">
+                <p className="garden-eyebrow">
                   {eyebrow}
                 </p>
               ) : null}
               {title ? (
-                <h1 className="garden-heading text-balance text-[2.1rem] leading-[1.05] text-[#f7f4ec] sm:text-[3.2rem]">
+                <h1 className="garden-heading garden-title text-balance">
                   {title}
                 </h1>
               ) : null}
@@ -63,7 +66,7 @@ function GardenNavLink({ href, children }: { href: string; children: ReactNode }
   return (
     <Link
       href={href}
-      className="garden-nav-pill px-3 py-2 transition hover:-translate-y-0.5 hover:text-white"
+      className="garden-nav-pill transition hover:-translate-y-0.5"
     >
       {children}
     </Link>

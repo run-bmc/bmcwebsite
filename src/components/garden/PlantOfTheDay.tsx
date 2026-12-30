@@ -20,11 +20,11 @@ export function PlantOfTheDay({ plants }: { plants: Plant[] }) {
   return (
     <Link
       href={`/garden/plants/${plant.slug}`}
-      className="garden-surface group relative block overflow-hidden px-6 py-6 transition duration-300 hover:border-white/18 hover:bg-[rgba(8,15,12,0.68)]"
+      className="garden-surface group relative block overflow-hidden px-6 py-6 transition duration-300"
     >
       <div className="relative flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
-          <p className="garden-eyebrow text-[11px] text-[#dbe4d6] uppercase">
+          <p className="garden-eyebrow">
             Plant of the Day
           </p>
           <div className="mt-4 flex items-center gap-4">
@@ -38,17 +38,17 @@ export function PlantOfTheDay({ plants }: { plants: Plant[] }) {
                   className="object-cover [image-rendering:pixelated]"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center text-[42px] text-[#f7f3ec]">
+                <div className="flex h-full w-full items-center justify-center text-[42px]">
                   ✿
                 </div>
               )}
             </div>
             <div>
-              <h2 className="garden-heading text-[2rem] leading-[1.02] text-[#f7f4ee] sm:text-[2.25rem]">
+              <h2 className="garden-heading text-[2.6rem]">
                 {plant.name}
               </h2>
               {plant.sections.length > 0 ? (
-                <p className="mt-2 text-sm tracking-[0.08em] text-[#dbe2d7] uppercase">
+                <p className="mt-2 text-sm text-[#dbe2d7]">
                   {plant.sections.map((section) => section.name).join(", ")}
                 </p>
               ) : null}
@@ -58,7 +58,7 @@ export function PlantOfTheDay({ plants }: { plants: Plant[] }) {
             {plant.notes || plant.care || "A quiet resident of the garden library."}
           </p>
         </div>
-        <div className="garden-pill px-4 py-2 text-[11px] font-medium tracking-[0.08em] text-[#f3eee0] transition group-hover:-translate-y-px">
+        <div className="garden-pill self-start transition md:self-auto group-hover:-translate-y-px">
           Open plant record
         </div>
       </div>
