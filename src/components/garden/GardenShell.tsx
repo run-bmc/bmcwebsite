@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { AmbientInsects } from "@/components/garden/AmbientInsects";
+import { AmbientCritters } from "@/components/garden/AmbientCritters";
 import { BackgroundLayer } from "@/components/garden/BackgroundLayer";
 
 type GardenShellProps = {
@@ -14,6 +14,7 @@ export function GardenShell({ children, eyebrow, title, intro }: GardenShellProp
   return (
     <main className="garden-page relative min-h-screen overflow-x-hidden bg-[#08100d] text-[#edf2e7]">
       <AmbientFrame />
+      <AmbientCritters />
       <div className="garden-content relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 py-5 sm:px-6 lg:px-8">
         <header className="mb-8 flex flex-col gap-8 pb-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -75,7 +76,6 @@ function AmbientFrame() {
       <BackgroundLayer />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,8,6,0.48),rgba(4,8,6,0.26)_18%,rgba(4,8,6,0.18)_48%,rgba(4,8,6,0.46)_100%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(12,18,15,0.02),rgba(4,8,6,0.08)_40%,rgba(4,8,6,0.44)_90%)]" />
-      <AmbientInsects />
     </div>
   );
 }
