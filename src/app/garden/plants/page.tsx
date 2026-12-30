@@ -5,23 +5,13 @@ import { getGardenLibrary } from "@/lib/garden/normalize";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  title: "All Plants",
+  description: "Every plant in Blake McDowall's garden, searchable by name, section, and tag.",
+};
+
 export default async function PlantsIndexPage() {
-  let library;
-
-  try {
-    library = await getGardenLibrary();
-  } catch (error) {
-    return (
-      <GardenShell eyebrow="All Plants" title="Plant library unavailable">
-        <GardenDataState
-          title="Unable to load plants"
-          message={error instanceof Error ? error.message : "Something went wrong loading the garden."}
-        />
-      </GardenShell>
-    );
-  }
-
-  const { plants, sections } = library;
+  const { plants, sections } = await getGardenLibrary();
 
   return (
     <GardenShell

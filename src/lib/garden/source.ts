@@ -17,11 +17,14 @@ export type PlantRow = {
   garden_plant_sections: { section_id: string; position: number }[];
 };
 
+const TIMEOUT_MS = 10_000;
+
 async function fetchRows<Row>(table: string, select: string): Promise<Row[]> {
-  const params = new URLSearchParams({ select });
+  const params = new URLSearchParams({ select, order: "created_at,id" });
   const response = await fetch(`${gardenConfig.url}/rest/v1/${table}?${params}`, {
     headers: { apikey: gardenConfig.publishableKey },
     cache: "no-store",
+    signal: AbortSignal.timeout(TIMEOUT_MS),
   });
 
   if (!response.ok) {

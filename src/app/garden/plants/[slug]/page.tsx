@@ -1,41 +1,39 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import { GardenShell } from "@/components/garden/GardenShell";
-import { GardenDataState } from "@/components/garden/GardenDataState";
 import { getGardenLibrary } from "@/lib/garden/normalize";
 
 export const dynamic = "force-dynamic";
 
-export default async function PlantDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export async function generateMetadata({ params }: PageProps<"/garden/plants/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  let library;
+  const { plants } = await getGardenLibrary();
+  const plant = plants.find((item) => item.slug === slug);
 
-  try {
-    library = await getGardenLibrary();
-  } catch (error) {
-    return (
-      <GardenShell eyebrow="Plant Record" title="Plant unavailable">
-        <GardenDataState
-          title="Unable to load plant"
-          message={error instanceof Error ? error.message : "Something went wrong loading the garden."}
-        />
-      </GardenShell>
-    );
+  if (!plant) {
+    notFound();
   }
 
-  const plant = library.plants.find((item) => item.slug === slug);
+  return {
+    title: plant.name,
+    description: plant.notes || `${plant.name} in Blake McDowall's garden.`,
+  };
+}
+
+export default async function PlantDetailPage({ params }: PageProps<"/garden/plants/[slug]">) {
+  const { slug } = await params;
+  const { plants } = await getGardenLibrary();
+  const plant = plants.find((item) => item.slug === slug);
 
   if (!plant) {
     notFound();
   }
 
   return (
-    <GardenShell eyebrow="Plant Record" title={plant.name} intro={plant.notes || "No notes yet."}>
+    <GardenShell eyebrow="Plant Record" title={plant.name}>
       <article className="garden-surface mx-auto max-w-4xl overflow-hidden px-6 py-6 sm:px-8 sm:py-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-4">
@@ -50,23 +48,27 @@ export default async function PlantDetailPage({
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center text-[40px] text-[#f7f4ee]">
-                  {plant.icon || "❋"}
+                  ❋
                 </div>
               )}
             </div>
             <div>
               <p className="garden-eyebrow text-[11px] text-[#dbe4d6] uppercase">Plant</p>
               <h2 className="garden-heading mt-3 text-[2.1rem] leading-[1.02] text-[#f7f4ee] sm:text-[2.5rem]">{plant.name}</h2>
-              {plant.locationName ? (
+              {plant.sections.length > 0 ? (
                 <p className="mt-2 text-[15px] leading-7 text-[#d4decb]">
                   Located in{" "}
-                  {plant.locationSlug ? (
-                    <Link className="text-[#f3ead7] underline decoration-white/30 underline-offset-4" href={`/garden/sections/${plant.locationSlug}`}>
-                      {plant.locationName}
-                    </Link>
-                  ) : (
-                    plant.locationName
-                  )}
+                  {plant.sections.map((section, index) => (
+                    <Fragment key={section.id}>
+                      {index > 0 ? ", " : null}
+                      <Link
+                        className="text-[#f3ead7] underline decoration-white/30 underline-offset-4"
+                        href={`/garden/sections/${section.slug}`}
+                      >
+                        {section.name}
+                      </Link>
+                    </Fragment>
+                  ))}
                 </p>
               ) : null}
             </div>

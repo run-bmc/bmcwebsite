@@ -1,40 +1,44 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { plantsInSection } from "@/lib/garden/sections";
 import type { Plant, Section } from "@/lib/garden/types";
 
 type ExportMode = "section" | "flat";
+type CopyState = "idle" | "copied" | "failed";
+
+const COPY_LABELS: Record<CopyState, string> = {
+  idle: "Copy to clipboard",
+  copied: "Copied",
+  failed: "Copy failed, select the text instead",
+};
+
+function summarize(plant: Plant) {
+  return plant.notes || plant.care || "No notes yet.";
+}
 
 function lineForPlant(plant: Plant) {
-  const summary = plant.notes || plant.care || "No notes yet.";
-  return `${plant.name}${plant.locationName ? ` — ${plant.locationName}` : ""} — ${summary}`;
+  const location = plant.sections.map((section) => section.name).join(", ");
+  return [plant.name, location, summarize(plant)].filter(Boolean).join(" — ");
+}
+
+function buildGroup(heading: string, plants: Plant[]) {
+  return [heading, ...plants.map((plant) => `- ${plant.name}: ${summarize(plant)}`)].join("\n");
 }
 
 function buildSectionExport(sections: Section[], plants: Plant[]) {
-  const grouped = sections
-    .map((section) => {
-      const sectionPlants = plants.filter((plant) => plant.sectionId === section.id);
-      if (sectionPlants.length === 0) {
-        return "";
-      }
+  const groups = [
+    ...sections.map((section) => ({
+      heading: section.name,
+      plants: plantsInSection(plants, section.id),
+    })),
+    { heading: "Unassigned", plants: plants.filter((plant) => plant.sections.length === 0) },
+  ];
 
-      return [
-        section.name,
-        ...sectionPlants.map((plant) => `- ${plant.name}: ${plant.notes || plant.care || "No notes yet."}`),
-      ].join("\n");
-    })
-    .filter(Boolean);
-
-  const unassigned = plants.filter((plant) => !plant.sectionId);
-  if (unassigned.length > 0) {
-    grouped.push(
-      ["Unassigned", ...unassigned.map((plant) => `- ${plant.name}: ${plant.notes || plant.care || "No notes yet."}`)].join(
-        "\n",
-      ),
-    );
-  }
-
-  return grouped.join("\n\n");
+  return groups
+    .filter((group) => group.plants.length > 0)
+    .map((group) => buildGroup(group.heading, group.plants))
+    .join("\n\n");
 }
 
 function buildFlatExport(plants: Plant[]) {
@@ -49,16 +53,21 @@ export function ExportPanel({
   plants: Plant[];
 }) {
   const [mode, setMode] = useState<ExportMode>("section");
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<CopyState>("idle");
 
   const output = useMemo(() => {
     return mode === "section" ? buildSectionExport(sections, plants) : buildFlatExport(plants);
   }, [mode, plants, sections]);
 
   async function handleCopy() {
-    await navigator.clipboard.writeText(output);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    try {
+      await navigator.clipboard.writeText(output);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
+    }
+
+    window.setTimeout(() => setCopyState("idle"), 1800);
   }
 
   return (
@@ -68,6 +77,7 @@ export function ExportPanel({
         <div className="mt-4 flex flex-col gap-3">
           <button
             type="button"
+            aria-pressed={mode === "section"}
             onClick={() => setMode("section")}
             className={`rounded-2xl border px-4 py-3 text-left text-sm transition ${
               mode === "section"
@@ -79,6 +89,7 @@ export function ExportPanel({
           </button>
           <button
             type="button"
+            aria-pressed={mode === "flat"}
             onClick={() => setMode("flat")}
             className={`rounded-2xl border px-4 py-3 text-left text-sm transition ${
               mode === "flat"
@@ -94,7 +105,7 @@ export function ExportPanel({
           onClick={handleCopy}
           className="mt-6 w-full rounded-full border border-white/12 bg-[rgba(8,15,12,0.52)] px-4 py-3 text-sm font-medium text-[#f2ede3] transition hover:-translate-y-px hover:border-white/18"
         >
-          {copied ? "Copied" : "Copy to clipboard"}
+          {COPY_LABELS[copyState]}
         </button>
       </div>
 

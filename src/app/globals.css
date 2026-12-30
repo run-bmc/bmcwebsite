@@ -13,108 +13,94 @@
   --font-mono: "IBM Plex Mono", "SFMono-Regular", "Menlo", "Monaco", monospace;
 }
 
-* {
-  box-sizing: border-box;
+/* Custom rules sit in layers so Tailwind utilities on an element still win. */
+@layer base {
+  html {
+    background: var(--background);
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+  }
 }
 
-html {
-  background: #050712;
-}
+@layer components {
+  .garden-page {
+    --garden-surface: rgba(8, 15, 12, 0.58);
+    --garden-surface-strong: rgba(8, 15, 12, 0.74);
+    --garden-border: rgba(220, 230, 217, 0.12);
+    --garden-shadow: rgba(0, 0, 0, 0.28);
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Avenir Next", "Segoe UI", sans-serif;
-  min-height: 100vh;
-}
+  .garden-background {
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  .garden-content {
+    position: relative;
+  }
 
-canvas {
-  display: block;
-}
+  .garden-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(5, 9, 7, 0.12), rgba(5, 9, 7, 0.08));
+  }
 
-select,
-input,
-textarea,
-button {
-  font: inherit;
-}
+  .garden-heading {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
 
-.garden-page {
-  --garden-surface: rgba(8, 15, 12, 0.58);
-  --garden-surface-strong: rgba(8, 15, 12, 0.74);
-  --garden-border: rgba(220, 230, 217, 0.12);
-  --garden-shadow: rgba(0, 0, 0, 0.28);
-}
+  .garden-eyebrow {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+  }
 
-.garden-background {
-  background-position: center top;
-  background-repeat: no-repeat;
-  background-size: cover;
-}
+  .garden-surface,
+  .garden-panel {
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 24%),
+      linear-gradient(180deg, var(--garden-surface), var(--garden-surface-strong));
+    border: 1px solid var(--garden-border);
+    border-radius: 22px;
+    backdrop-filter: blur(10px);
+    box-shadow:
+      0 18px 50px var(--garden-shadow),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
 
-.garden-content {
-  position: relative;
-}
+  .garden-subpanel {
+    background: linear-gradient(180deg, rgba(8, 15, 12, 0.52), rgba(8, 15, 12, 0.68));
+    border: 1px solid rgba(220, 230, 217, 0.1);
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+  }
 
-.garden-content::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(5, 9, 7, 0.12), rgba(5, 9, 7, 0.08));
-}
+  .garden-nav-pill,
+  .garden-pill {
+    background: linear-gradient(180deg, rgba(10, 18, 14, 0.58), rgba(10, 18, 14, 0.7));
+    border: 1px solid rgba(233, 239, 230, 0.12);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+  }
 
-.garden-heading {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.garden-eyebrow {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: 0.22em;
-}
-
-.garden-surface,
-.garden-panel {
-  position: relative;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 24%),
-    linear-gradient(180deg, var(--garden-surface), var(--garden-surface-strong));
-  border: 1px solid var(--garden-border);
-  border-radius: 22px;
-  backdrop-filter: blur(10px);
-  box-shadow:
-    0 18px 50px var(--garden-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-
-.garden-subpanel {
-  background: linear-gradient(180deg, rgba(8, 15, 12, 0.52), rgba(8, 15, 12, 0.68));
-  border: 1px solid rgba(220, 230, 217, 0.1);
-  border-radius: 18px;
-  backdrop-filter: blur(8px);
-}
-
-.garden-nav-pill,
-.garden-pill {
-  background: linear-gradient(180deg, rgba(10, 18, 14, 0.58), rgba(10, 18, 14, 0.7));
-  border: 1px solid rgba(233, 239, 230, 0.12);
-  border-radius: 999px;
-  backdrop-filter: blur(8px);
-}
-
-.garden-icon-frame {
-  background: linear-gradient(180deg, rgba(14, 22, 18, 0.68), rgba(10, 18, 14, 0.76));
-  border: 1px solid rgba(230, 236, 228, 0.12);
-  border-radius: 16px;
-  box-shadow:
-    0 10px 24px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  .garden-icon-frame {
+    background: linear-gradient(180deg, rgba(14, 22, 18, 0.68), rgba(10, 18, 14, 0.76));
+    border: 1px solid rgba(230, 236, 228, 0.12);
+    border-radius: 16px;
+    box-shadow:
+      0 10px 24px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
 }
