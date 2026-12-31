@@ -41,7 +41,7 @@ export function GardenShell({ children, eyebrow, title, intro, floatingTitle = f
           {(eyebrow || title || intro) && (
             <div
               className={`mx-auto flex w-full max-w-5xl flex-col gap-4 text-center ${
-                floatingTitle ? "garden-floating-title pt-4 sm:pt-8" : "garden-surface px-5 py-6 sm:px-8 sm:py-8"
+                floatingTitle ? "garden-floating-title py-4 sm:py-8" : "garden-surface px-5 py-6 sm:px-8 sm:py-8"
               }`}
             >
               {eyebrow ? (
