@@ -11,9 +11,11 @@ type GardenShellProps = {
   eyebrow?: string;
   title?: string;
   intro?: string;
+  /** Sets the title straight on the forest instead of in a card. */
+  floatingTitle?: boolean;
 };
 
-export function GardenShell({ children, eyebrow, title, intro }: GardenShellProps) {
+export function GardenShell({ children, eyebrow, title, intro, floatingTitle = false }: GardenShellProps) {
   return (
     <main className={`${pixelFont.variable} garden-page relative min-h-screen overflow-x-hidden bg-[#08100d] text-[#edf2e7]`}>
       <AmbientFrame />
@@ -37,7 +39,11 @@ export function GardenShell({ children, eyebrow, title, intro }: GardenShellProp
             </nav>
           </div>
           {(eyebrow || title || intro) && (
-            <div className="garden-surface mx-auto flex w-full max-w-5xl flex-col gap-4 px-5 py-6 text-center sm:px-8 sm:py-8">
+            <div
+              className={`mx-auto flex w-full max-w-5xl flex-col gap-4 text-center ${
+                floatingTitle ? "garden-floating-title pt-4 sm:pt-8" : "garden-surface px-5 py-6 sm:px-8 sm:py-8"
+              }`}
+            >
               {eyebrow ? (
                 <p className="garden-eyebrow">
                   {eyebrow}

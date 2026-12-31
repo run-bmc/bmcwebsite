@@ -2,7 +2,7 @@ import Link from "next/link";
 import { GardenDataState } from "@/components/garden/GardenDataState";
 import { GardenShell } from "@/components/garden/GardenShell";
 import { PlantOfTheDay } from "@/components/garden/PlantOfTheDay";
-import { SectionCard, SummaryCard } from "@/components/garden/GardenCards";
+import { LibraryCountsCard, SectionCard } from "@/components/garden/GardenCards";
 import { getGardenLibrary } from "@/lib/garden/normalize";
 import { plantsInSection } from "@/lib/garden/sections";
 
@@ -34,30 +34,18 @@ export default async function GardenHomePage() {
 
   return (
     <GardenShell
-      eyebrow="Garden Library"
       title="The Gardens at 400 Florence"
-      intro="A guide to my garden, where you can explore each section and see my selection of plants."
+      intro="welcome to my garden!"
+      floatingTitle
     >
       <div className="space-y-8">
-        <PlantOfTheDay plants={plants} />
-
-        <section className="grid gap-4 md:grid-cols-2">
-          <SummaryCard
-            label="Plants"
-            value={plants.length}
-            detail="The full current library, fetched fresh on every page load."
-            href="/garden/plants"
-            interactive
-          />
-          <SummaryCard
-            label="Sections"
-            value={sections.length}
-            detail="Spatial groupings that shape the primary browsing experience."
-          />
+        <section className="grid gap-5 lg:grid-cols-2">
+          <LibraryCountsCard plantCount={plants.length} sectionCount={sections.length} />
+          <PlantOfTheDay plants={plants} />
         </section>
 
         {sections.length > 0 ? (
-          <section className="grid gap-5 lg:grid-cols-2">
+          <section id="sections" className="grid scroll-mt-6 gap-5 lg:grid-cols-2">
             {sections.map((section) => (
               <SectionCard
                 key={section.id}

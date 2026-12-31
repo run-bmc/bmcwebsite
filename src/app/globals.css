@@ -75,6 +75,35 @@
     text-shadow: var(--garden-pixel) var(--garden-pixel) 0 rgba(0, 0, 0, 0.45);
   }
 
+  /* A dark pixel outline keeps the title readable over the bright patches of sky. */
+  .garden-floating-title {
+    --edge: var(--garden-outline);
+    text-shadow:
+      1px 1px 0 var(--edge),
+      -1px 1px 0 var(--edge),
+      1px -1px 0 var(--edge),
+      -1px -1px 0 var(--edge),
+      0 0 14px rgba(5, 9, 7, 0.9);
+  }
+
+  .garden-floating-title .garden-title {
+    text-shadow:
+      var(--garden-pixel) 0 0 var(--edge),
+      calc(var(--garden-pixel) * -1) 0 0 var(--edge),
+      0 calc(var(--garden-pixel) * -1) 0 var(--edge),
+      0 var(--garden-pixel) 0 var(--edge),
+      var(--garden-pixel) calc(var(--garden-pixel) * 2) 0 var(--edge),
+      0 0 28px rgba(5, 9, 7, 0.85);
+  }
+
+  .garden-count-divided {
+    border-left: var(--garden-pixel) solid var(--garden-subpanel-edge);
+  }
+
+  .garden-count:hover {
+    background: #1b3024;
+  }
+
   .garden-eyebrow {
     color: var(--garden-moss);
     font-family: var(--garden-pixel-font);

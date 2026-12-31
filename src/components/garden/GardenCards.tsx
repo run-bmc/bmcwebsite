@@ -6,41 +6,60 @@ export function SummaryCard({
   label,
   value,
   detail,
-  href,
-  interactive = false,
 }: {
   label: string;
   value: string | number;
   detail: string;
-  href?: string;
-  interactive?: boolean;
 }) {
-  const content = (
-    <article
-      className={`garden-surface relative overflow-hidden px-5 py-5 ${
-        interactive
-          ? "transition duration-300 hover:-translate-y-1"
-          : ""
-      }`}
-    >
-      <div className="flex items-start justify-between gap-4">
-        <p className="garden-eyebrow">{label}</p>
-        {interactive ? <span className="text-sm font-medium text-[#b9d27a]">open</span> : null}
-      </div>
+  return (
+    <article className="garden-surface relative overflow-hidden px-5 py-5">
+      <p className="garden-eyebrow">{label}</p>
       <p className="garden-heading mt-2.5 text-[3rem]">{value}</p>
       <p className="mt-3 text-sm leading-6 text-[#e0e5dc] sm:text-[15px]">{detail}</p>
     </article>
   );
+}
 
-  if (href) {
-    return (
-      <Link href={href} className="block">
-        {content}
-      </Link>
-    );
-  }
+export function LibraryCountsCard({
+  plantCount,
+  sectionCount,
+}: {
+  plantCount: number;
+  sectionCount: number;
+}) {
+  return (
+    <div className="garden-surface grid grid-cols-2">
+      <CountLink href="/garden/plants" label="Plants" value={plantCount} />
+      <CountLink href="#sections" label="Sections" value={sectionCount} divided />
+    </div>
+  );
+}
 
-  return content;
+function CountLink({
+  href,
+  label,
+  value,
+  divided = false,
+}: {
+  href: string;
+  label: string;
+  value: number;
+  divided?: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`garden-count group flex flex-col justify-center px-5 py-4 ${divided ? "garden-count-divided" : ""}`}
+    >
+      <span className="garden-heading text-[3rem]">{value}</span>
+      <span className="garden-eyebrow mt-1.5 flex items-center gap-2">
+        {label}
+        <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
+          &gt;
+        </span>
+      </span>
+    </Link>
+  );
 }
 
 export function SectionCard({
