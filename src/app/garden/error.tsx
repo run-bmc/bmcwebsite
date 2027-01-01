@@ -25,7 +25,7 @@ export default function GardenError({
         <button
           type="button"
           onClick={() => retry()}
-          className="garden-nav-pill cursor-pointer px-5 py-2.5 text-sm text-[#f0e8d6] transition hover:-translate-y-0.5 hover:text-white"
+          className="garden-nav-pill cursor-pointer transition hover:-translate-y-0.5"
         >
           Try again
         </button>

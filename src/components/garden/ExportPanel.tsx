@@ -73,17 +73,13 @@ export function ExportPanel({
   return (
     <section className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
       <div className="garden-surface px-5 py-5">
-        <p className="garden-eyebrow text-[11px] text-[#dbe4d6] uppercase">Export Mode</p>
+        <p className="garden-eyebrow">Export Mode</p>
         <div className="mt-4 flex flex-col gap-3">
           <button
             type="button"
             aria-pressed={mode === "section"}
             onClick={() => setMode("section")}
-            className={`rounded-2xl border px-4 py-3 text-left text-sm transition ${
-              mode === "section"
-                ? "border-white/18 bg-[rgba(10,18,14,0.68)] text-[#f7f4ee]"
-                : "border-white/10 bg-[rgba(8,15,12,0.44)] text-[#d7ded3]"
-            }`}
+            className="garden-field cursor-pointer text-left"
           >
             Grouped by section
           </button>
@@ -91,11 +87,7 @@ export function ExportPanel({
             type="button"
             aria-pressed={mode === "flat"}
             onClick={() => setMode("flat")}
-            className={`rounded-2xl border px-4 py-3 text-left text-sm transition ${
-              mode === "flat"
-                ? "border-white/18 bg-[rgba(10,18,14,0.68)] text-[#f7f4ee]"
-                : "border-white/10 bg-[rgba(8,15,12,0.44)] text-[#d7ded3]"
-            }`}
+            className="garden-field cursor-pointer text-left"
           >
             Flat alphabetical list
           </button>
@@ -103,7 +95,7 @@ export function ExportPanel({
         <button
           type="button"
           onClick={handleCopy}
-          className="mt-6 w-full rounded-full border border-white/12 bg-[rgba(8,15,12,0.52)] px-4 py-3 text-sm font-medium text-[#f2ede3] transition hover:-translate-y-px hover:border-white/18"
+          className="garden-nav-pill mt-6 w-full cursor-pointer transition hover:-translate-y-px"
         >
           {COPY_LABELS[copyState]}
         </button>

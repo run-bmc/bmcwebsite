@@ -47,14 +47,14 @@ export default async function PlantDetailPage({ params }: PageProps<"/garden/pla
                   className="object-cover [image-rendering:pixelated]"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center text-[40px] text-[#f7f4ee]">
+                <div className="flex h-full w-full items-center justify-center text-[40px]">
                   ❋
                 </div>
               )}
             </div>
             <div>
-              <p className="garden-eyebrow text-[11px] text-[#dbe4d6] uppercase">Plant</p>
-              <h2 className="garden-heading mt-3 text-[2.1rem] leading-[1.02] text-[#f7f4ee] sm:text-[2.5rem]">{plant.name}</h2>
+              <p className="garden-eyebrow">Plant</p>
+              <h2 className="garden-heading mt-2.5 text-[2.6rem]">{plant.name}</h2>
               {plant.sections.length > 0 ? (
                 <p className="mt-2 text-[15px] leading-7 text-[#d4decb]">
                   Located in{" "}
@@ -78,7 +78,7 @@ export default async function PlantDetailPage({ params }: PageProps<"/garden/pla
               {plant.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="garden-pill px-2.5 py-1 text-[11px] text-[#f0eee6]"
+                  className="garden-pill"
                 >
                   {tag}
                 </span>
@@ -89,13 +89,13 @@ export default async function PlantDetailPage({ params }: PageProps<"/garden/pla
 
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <section className="garden-subpanel px-5 py-5">
-            <p className="garden-eyebrow text-[11px] text-[#dbe4d6] uppercase">Notes</p>
+            <p className="garden-eyebrow">Notes</p>
             <p className="mt-4 whitespace-pre-wrap text-[15px] leading-7 text-[#dfe8d5]">
               {plant.notes || "No notes recorded yet."}
             </p>
           </section>
           <section className="garden-subpanel px-5 py-5">
-            <p className="garden-eyebrow text-[11px] text-[#dbe4d6] uppercase">Care</p>
+            <p className="garden-eyebrow">Care</p>
             <p className="mt-4 whitespace-pre-wrap text-[15px] leading-7 text-[#dfe8d5]">
               {plant.care || "No care guidance recorded yet."}
             </p>

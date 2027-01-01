@@ -43,24 +43,24 @@ export function SearchAndFilterBar({ plants, sections }: SearchAndFilterBarProps
       <section className="garden-panel px-5 py-5">
         <div className="grid gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(180px,0.7fr)_minmax(180px,0.7fr)]">
           <label className="space-y-2">
-            <span className="garden-eyebrow text-[11px] text-[#dbe4d6] uppercase">
+            <span className="garden-eyebrow">
               Search
             </span>
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search by plant name, notes, or tag"
-              className="w-full rounded-2xl border border-white/10 bg-[rgba(8,15,12,0.44)] px-4 py-3 text-sm text-[#f0f2ec] transition focus-visible:outline-2 focus-visible:outline-[#dbe4d6] placeholder:text-[#bcc5b9] focus:border-white/18 focus:bg-[rgba(8,15,12,0.58)]"
+              className="garden-field"
             />
           </label>
           <label className="space-y-2">
-            <span className="garden-eyebrow text-[11px] text-[#dbe4d6] uppercase">
+            <span className="garden-eyebrow">
               Section
             </span>
             <select
               value={section}
               onChange={(event) => setSection(event.target.value)}
-              className="w-full rounded-2xl border border-white/10 bg-[rgba(8,15,12,0.44)] px-4 py-3 text-sm text-[#f0f2ec] focus-visible:outline-2 focus-visible:outline-[#dbe4d6] focus:border-white/18 focus:bg-[rgba(8,15,12,0.58)]"
+              className="garden-field"
             >
               <option value="all">All sections</option>
               {sections.map((item) => (
@@ -71,13 +71,13 @@ export function SearchAndFilterBar({ plants, sections }: SearchAndFilterBarProps
             </select>
           </label>
           <label className="space-y-2">
-            <span className="garden-eyebrow text-[11px] text-[#dbe4d6] uppercase">
+            <span className="garden-eyebrow">
               Tag
             </span>
             <select
               value={tag}
               onChange={(event) => setTag(event.target.value)}
-              className="w-full rounded-2xl border border-white/10 bg-[rgba(8,15,12,0.44)] px-4 py-3 text-sm text-[#f0f2ec] focus-visible:outline-2 focus-visible:outline-[#dbe4d6] focus:border-white/18 focus:bg-[rgba(8,15,12,0.58)]"
+              className="garden-field"
             >
               <option value="all">All tags</option>
               {tags.map((item) => (

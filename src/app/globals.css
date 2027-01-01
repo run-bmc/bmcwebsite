@@ -30,10 +30,19 @@
 
 @layer components {
   .garden-page {
-    --garden-surface: rgba(8, 15, 12, 0.58);
-    --garden-surface-strong: rgba(8, 15, 12, 0.74);
-    --garden-border: rgba(220, 230, 217, 0.12);
-    --garden-shadow: rgba(0, 0, 0, 0.28);
+    /* One pixel of the card and sign artwork. */
+    --garden-pixel: 3px;
+    --garden-pixel-font: var(--font-jersey-10), var(--font-sans);
+    --garden-cream: #f6efd9;
+    --garden-moss: #b9d27a;
+    --garden-outline: #170d0a;
+    --garden-subpanel-edge: #35533b;
+  }
+
+  @media (max-width: 640px) {
+    .garden-page {
+      --garden-pixel: 2px;
+    }
   }
 
   .garden-background {
@@ -55,52 +64,132 @@
   }
 
   .garden-heading {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    color: var(--garden-cream);
+    font-family: var(--garden-pixel-font);
+    font-weight: 400;
+    line-height: 0.95;
+  }
+
+  .garden-title {
+    font-size: clamp(2.9rem, 6vw, 4.75rem);
+    text-shadow: var(--garden-pixel) var(--garden-pixel) 0 rgba(0, 0, 0, 0.45);
+  }
+
+  /* A dark pixel outline keeps the title readable over the bright patches of sky. */
+  .garden-floating-title {
+    --edge: var(--garden-outline);
+    text-shadow:
+      1px 1px 0 var(--edge),
+      -1px 1px 0 var(--edge),
+      1px -1px 0 var(--edge),
+      -1px -1px 0 var(--edge),
+      0 0 14px rgba(5, 9, 7, 0.9);
+  }
+
+  .garden-floating-title .garden-title {
+    text-shadow:
+      var(--garden-pixel) 0 0 var(--edge),
+      calc(var(--garden-pixel) * -1) 0 0 var(--edge),
+      0 calc(var(--garden-pixel) * -1) 0 var(--edge),
+      0 var(--garden-pixel) 0 var(--edge),
+      var(--garden-pixel) calc(var(--garden-pixel) * 2) 0 var(--edge),
+      0 0 28px rgba(5, 9, 7, 0.85);
+  }
+
+  .garden-count-divided {
+    border-left: var(--garden-pixel) solid var(--garden-subpanel-edge);
+  }
+
+  .garden-count:hover {
+    background: #1b3024;
   }
 
   .garden-eyebrow {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    letter-spacing: 0.22em;
+    color: var(--garden-moss);
+    font-family: var(--garden-pixel-font);
+    font-size: 1.3rem;
+    letter-spacing: 0.03em;
+    line-height: 1;
   }
 
+  /* Mossy bark frame, drawn from 40 x 40 artwork with 8-pixel corners. */
   .garden-surface,
   .garden-panel {
     position: relative;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 24%),
-      linear-gradient(180deg, var(--garden-surface), var(--garden-surface-strong));
-    border: 1px solid var(--garden-border);
-    border-radius: 22px;
-    backdrop-filter: blur(10px);
-    box-shadow:
-      0 18px 50px var(--garden-shadow),
-      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    background: rgba(13, 25, 19, 0.93) padding-box;
+    border: calc(var(--garden-pixel) * 5) solid transparent;
+    border-image: url("/garden-frame.svg") 8 / calc(var(--garden-pixel) * 8) round;
+  }
+
+  a.garden-surface:hover,
+  a:hover > .garden-surface {
+    filter: brightness(1.12);
   }
 
   .garden-subpanel {
-    background: linear-gradient(180deg, rgba(8, 15, 12, 0.52), rgba(8, 15, 12, 0.68));
-    border: 1px solid rgba(220, 230, 217, 0.1);
-    border-radius: 18px;
-    backdrop-filter: blur(8px);
+    background: #1b3024;
+    box-shadow:
+      0 calc(var(--garden-pixel) * -1) var(--garden-subpanel-edge),
+      0 var(--garden-pixel) var(--garden-subpanel-edge),
+      calc(var(--garden-pixel) * -1) 0 var(--garden-subpanel-edge),
+      var(--garden-pixel) 0 var(--garden-subpanel-edge);
   }
 
+  /* Wooden signs, drawn from 9 x 9 artwork. */
   .garden-nav-pill,
   .garden-pill {
-    background: linear-gradient(180deg, rgba(10, 18, 14, 0.58), rgba(10, 18, 14, 0.7));
-    border: 1px solid rgba(233, 239, 230, 0.12);
-    border-radius: 999px;
-    backdrop-filter: blur(8px);
+    border: calc(var(--garden-pixel) * 2) solid transparent;
+    border-image: url("/garden-sign.svg") 3 fill / calc(var(--garden-pixel) * 3) stretch;
+    color: #fbeecb;
+    font-family: var(--garden-pixel-font);
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+
+  .garden-nav-pill {
+    padding: 6px 10px;
+    font-size: 1.375rem;
+  }
+
+  .garden-nav-pill:hover {
+    filter: brightness(1.15);
+  }
+
+  .garden-pill {
+    padding: 2px 8px;
+    font-size: 1.2rem;
   }
 
   .garden-icon-frame {
-    background: linear-gradient(180deg, rgba(14, 22, 18, 0.68), rgba(10, 18, 14, 0.76));
-    border: 1px solid rgba(230, 236, 228, 0.12);
-    border-radius: 16px;
-    box-shadow:
-      0 10px 24px rgba(0, 0, 0, 0.2),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    background: #f7ecd2;
+    border: var(--garden-pixel) solid var(--garden-outline);
+    color: #4c7a2c;
+  }
+
+  .garden-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: #08110c;
+    border: var(--garden-pixel) solid var(--garden-subpanel-edge);
+    color: var(--garden-cream);
+    font-size: 1rem;
+  }
+
+  .garden-field::placeholder {
+    color: #bcc5b9;
+  }
+
+  .garden-field:hover,
+  .garden-field[aria-pressed="true"] {
+    border-color: var(--garden-moss);
+  }
+
+  .garden-field[aria-pressed="true"] {
+    background: #1b3024;
+  }
+
+  .garden-page :focus-visible {
+    outline: 2px solid var(--garden-cream);
+    outline-offset: 2px;
   }
 }
